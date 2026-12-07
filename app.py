@@ -315,7 +315,7 @@ def r_go():
     if not ST["run"]: d = request.json; threading.Thread(target=work, args=(d["f"], d["s"], d["o"], d["d"]), daemon=True).start()
     return jsonify(ok=True)
 @app.route("/st", methods=["POST"])
-def r_st(): ST["stop"] = True; return jsonify(ok=True)
+def r_st(): ST["stop"] = True; ST["run"] = False; return jsonify(ok=True)
 @app.route("/st_info")
 def r_inf(): return jsonify(ST)
 
