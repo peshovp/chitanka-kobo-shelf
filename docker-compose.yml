@@ -1,0 +1,10 @@
+﻿services:
+  chitanka-kobo-shelf:
+    build: .
+    container_name: chitanka-kobo-shelf
+    ports:
+      - "8686:8686"
+    volumes:
+      - ./data:/app/data
+      - /path/to/your/ebooks:/books/e-books:rw
+    restart: unless-stopped
